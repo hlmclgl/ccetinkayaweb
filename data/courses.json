@@ -1,0 +1,460 @@
+[
+  {
+    "id": "course_management-information-systems",
+    "slug": "management-information-systems",
+    "title": "Management Information Systems",
+    "titleEn": "Management Information Systems",
+    "level": "lisans",
+    "language": "İngilizce",
+    "hours": "3 Saat / Hafta",
+    "department": "Yönetim Bilişim Sistemleri (YBS)",
+    "departmentEn": "Management Information Systems (MIS)",
+    "university": "ATÜ",
+    "description": "Kurumsal bilgi sistemleri mimarisi, ERP entegrasyonu, kurumsal veri tabanları, karar destek altyapıları ve dijital iş modellerinin stratejik yönetimi.",
+    "descriptionEn": "Enterprise information systems architecture, ERP integration, enterprise databases, decision support infrastructures, and the strategic management of digital business models.",
+    "syllabusUrl": "#syllabus",
+    "materials": [
+      {
+        "id": "mat_management-information-systems_1",
+        "title": "Haftalık Ders Slaytları & Notlar (Tüm Dönem)",
+        "type": "slides",
+        "fileUrl": "/assets/docs/management-information-systems-slaytlar.pdf",
+        "isLocked": true,
+        "fileSize": "14.2 MB",
+        "updatedAt": "2026-09-15"
+      },
+      {
+        "id": "mat_management-information-systems_2",
+        "title": "Vaka Analizi & Uygulama Veri Setleri (.xlsx / .csv)",
+        "type": "dataset",
+        "fileUrl": "/assets/docs/management-information-systems-veri-seti.zip",
+        "isLocked": true,
+        "fileSize": "3.8 MB",
+        "updatedAt": "2026-10-01"
+      },
+      {
+        "id": "mat_management-information-systems_mwbt9ak1_unu",
+        "title": "test",
+        "type": "slides",
+        "fileUrl": "/assets/docs/taslak-2209-basvuru-formu2-7581-mwbt8vdl.docx",
+        "fileSize": "83 KB",
+        "isLocked": false,
+        "updatedAt": "2026-11-11"
+      }
+    ],
+    "order": 1,
+    "createdAt": "2026-09-01T08:00:00.000Z",
+    "updatedAt": "2026-11-11T07:41:55.250Z",
+    "hoursEn": "3 Hours / Week"
+  },
+  {
+    "id": "course_introduction-to-information-systems",
+    "slug": "introduction-to-information-systems",
+    "title": "Introduction to Information Systems",
+    "titleEn": "Introduction to Information Systems",
+    "level": "lisans",
+    "language": "İngilizce",
+    "hours": "3 Saat / Hafta",
+    "department": "Yönetim Bilişim Sistemleri (YBS)",
+    "departmentEn": "Management Information Systems (MIS)",
+    "university": "ATÜ",
+    "description": "Bilişim sistemlerine giriş, donanım ve yazılım bileşenleri, veri yönetimi temelleri, ağ mimarisi ve bilişim etiği ilkeleri.",
+    "descriptionEn": "Introduction to information systems, hardware and software components, fundamentals of data management, network architecture, and principles of information ethics.",
+    "syllabusUrl": "#syllabus",
+    "materials": [
+      {
+        "id": "mat_introduction-to-information-systems_1",
+        "title": "Haftalık Ders Slaytları & Notlar (Tüm Dönem)",
+        "type": "slides",
+        "fileUrl": "/assets/docs/introduction-to-information-systems-slaytlar.pdf",
+        "isLocked": true,
+        "fileSize": "14.2 MB",
+        "updatedAt": "2026-09-15"
+      },
+      {
+        "id": "mat_introduction-to-information-systems_2",
+        "title": "Vaka Analizi & Uygulama Veri Setleri (.xlsx / .csv)",
+        "type": "dataset",
+        "fileUrl": "/assets/docs/introduction-to-information-systems-veri-seti.zip",
+        "isLocked": true,
+        "fileSize": "3.8 MB",
+        "updatedAt": "2026-10-01"
+      }
+    ],
+    "order": 2,
+    "createdAt": "2026-09-01T08:00:00.000Z",
+    "updatedAt": "2026-10-01T10:00:00.000Z",
+    "hoursEn": "3 Hours / Week"
+  },
+  {
+    "id": "course_it-project-management",
+    "slug": "it-project-management",
+    "title": "IT Project Management",
+    "titleEn": "IT Project Management",
+    "level": "lisans",
+    "language": "İngilizce",
+    "hours": "3 Saat / Hafta",
+    "department": "Yönetim Bilişim Sistemleri (YBS)",
+    "departmentEn": "Management Information Systems (MIS)",
+    "university": "ATÜ",
+    "description": "Bilişim projelerinin planlanması, çevik (Agile/Scrum) ve klasik proje yönetimi metodolojileri, risk analizi, bütçeleme ve teslimat döngüleri.",
+    "descriptionEn": "IT project planning, agile (Agile/Scrum) and traditional project management methodologies, risk analysis, budgeting, and delivery cycles.",
+    "syllabusUrl": "#syllabus",
+    "materials": [
+      {
+        "id": "mat_it-project-management_1",
+        "title": "Haftalık Ders Slaytları & Notlar (Tüm Dönem)",
+        "type": "slides",
+        "fileUrl": "/assets/docs/it-project-management-slaytlar.pdf",
+        "isLocked": true,
+        "fileSize": "14.2 MB",
+        "updatedAt": "2026-09-15"
+      },
+      {
+        "id": "mat_it-project-management_2",
+        "title": "Vaka Analizi & Uygulama Veri Setleri (.xlsx / .csv)",
+        "type": "dataset",
+        "fileUrl": "/assets/docs/it-project-management-veri-seti.zip",
+        "isLocked": true,
+        "fileSize": "3.8 MB",
+        "updatedAt": "2026-10-01"
+      }
+    ],
+    "order": 3,
+    "createdAt": "2026-09-01T08:00:00.000Z",
+    "updatedAt": "2026-10-01T10:00:00.000Z",
+    "hoursEn": "3 Hours / Week"
+  },
+  {
+    "id": "course_technology-management",
+    "slug": "technology-management",
+    "title": "Technology Management",
+    "titleEn": "Technology Management",
+    "level": "lisans",
+    "language": "İngilizce",
+    "hours": "3 Saat / Hafta",
+    "department": "Yönetim Bilişim Sistemleri (YBS)",
+    "departmentEn": "Management Information Systems (MIS)",
+    "university": "ATÜ",
+    "description": "Teknoloji yaşam döngüleri, teknolojik inovasyon süreçleri, AR-GE yönetimi, fikri mülkiyet hakları ve kurumsal dijitalleşme yol haritaları.",
+    "descriptionEn": "Technology life cycles, technological innovation processes, R&D management, intellectual property rights, and corporate digitalization roadmaps.",
+    "syllabusUrl": "#syllabus",
+    "materials": [
+      {
+        "id": "mat_technology-management_1",
+        "title": "Haftalık Ders Slaytları & Notlar (Tüm Dönem)",
+        "type": "slides",
+        "fileUrl": "/assets/docs/technology-management-slaytlar.pdf",
+        "isLocked": true,
+        "fileSize": "14.2 MB",
+        "updatedAt": "2026-09-15"
+      },
+      {
+        "id": "mat_technology-management_2",
+        "title": "Vaka Analizi & Uygulama Veri Setleri (.xlsx / .csv)",
+        "type": "dataset",
+        "fileUrl": "/assets/docs/technology-management-veri-seti.zip",
+        "isLocked": true,
+        "fileSize": "3.8 MB",
+        "updatedAt": "2026-10-01"
+      }
+    ],
+    "order": 4,
+    "createdAt": "2026-09-01T08:00:00.000Z",
+    "updatedAt": "2026-10-01T10:00:00.000Z",
+    "hoursEn": "3 Hours / Week"
+  },
+  {
+    "id": "course_new-product-development",
+    "slug": "new-product-development",
+    "title": "New Product Development",
+    "titleEn": "New Product Development",
+    "level": "lisans",
+    "language": "İngilizce",
+    "hours": "3 Saat / Hafta",
+    "department": "Yönetim Bilişim Sistemleri (YBS)",
+    "departmentEn": "Management Information Systems (MIS)",
+    "university": "ATÜ",
+    "description": "Fikir üretiminden pazara sunuşa yeni ürün geliştirme aşamaları, tasarım odaklı düşünme (design thinking), pazar araştırması ve prototipleme.",
+    "descriptionEn": "New product development stages from idea generation to market launch, design thinking, market research, and prototyping.",
+    "syllabusUrl": "#syllabus",
+    "materials": [
+      {
+        "id": "mat_new-product-development_1",
+        "title": "Haftalık Ders Slaytları & Notlar (Tüm Dönem)",
+        "type": "slides",
+        "fileUrl": "/assets/docs/new-product-development-slaytlar.pdf",
+        "isLocked": true,
+        "fileSize": "14.2 MB",
+        "updatedAt": "2026-09-15"
+      },
+      {
+        "id": "mat_new-product-development_2",
+        "title": "Vaka Analizi & Uygulama Veri Setleri (.xlsx / .csv)",
+        "type": "dataset",
+        "fileUrl": "/assets/docs/new-product-development-veri-seti.zip",
+        "isLocked": true,
+        "fileSize": "3.8 MB",
+        "updatedAt": "2026-10-01"
+      }
+    ],
+    "order": 5,
+    "createdAt": "2026-09-01T08:00:00.000Z",
+    "updatedAt": "2026-10-01T10:00:00.000Z",
+    "hoursEn": "3 Hours / Week"
+  },
+  {
+    "id": "course_logistics",
+    "slug": "logistics",
+    "title": "Logistics",
+    "titleEn": "Logistics",
+    "level": "lisans",
+    "language": "İngilizce",
+    "hours": "3 Saat / Hafta",
+    "department": "Yönetim Bilişim Sistemleri (YBS)",
+    "departmentEn": "Management Information Systems (MIS)",
+    "university": "ATÜ",
+    "description": "Temel lojistik kavramları, taşımacılık modları ve optimizasyonu, depolama yönetimi, sipariş karşılama süreçleri ve tersine lojistik prensipleri.",
+    "descriptionEn": "Fundamental logistics concepts, transportation modes and optimization, warehouse management, order fulfillment processes, and principles of reverse logistics.",
+    "syllabusUrl": "#syllabus",
+    "materials": [
+      {
+        "id": "mat_logistics_1",
+        "title": "Haftalık Ders Slaytları & Notlar (Tüm Dönem)",
+        "type": "slides",
+        "fileUrl": "/assets/docs/logistics-slaytlar.pdf",
+        "isLocked": true,
+        "fileSize": "14.2 MB",
+        "updatedAt": "2026-09-15"
+      },
+      {
+        "id": "mat_logistics_2",
+        "title": "Vaka Analizi & Uygulama Veri Setleri (.xlsx / .csv)",
+        "type": "dataset",
+        "fileUrl": "/assets/docs/logistics-veri-seti.zip",
+        "isLocked": true,
+        "fileSize": "3.8 MB",
+        "updatedAt": "2026-10-01"
+      }
+    ],
+    "order": 6,
+    "createdAt": "2026-09-01T08:00:00.000Z",
+    "updatedAt": "2026-10-01T10:00:00.000Z",
+    "hoursEn": "3 Hours / Week"
+  },
+  {
+    "id": "course_introduction-to-industrial-engineering",
+    "slug": "introduction-to-industrial-engineering",
+    "title": "Introduction To Industrial Engineering",
+    "titleEn": "Introduction To Industrial Engineering",
+    "level": "lisans",
+    "language": "İngilizce",
+    "hours": "2 Saat / Hafta",
+    "department": "Yönetim Bilişim Sistemleri (YBS)",
+    "departmentEn": "Management Information Systems (MIS)",
+    "university": "ATÜ",
+    "description": "Endüstri mühendisliğine giriş, sistem yaklaşımı, iş etüdü, ergonomi, üretim sistemleri temelleri ve mühendislik etiği prensipleri.",
+    "descriptionEn": "Introduction to industrial engineering, systems approach, work study, ergonomics, fundamentals of production systems, and principles of engineering ethics.",
+    "syllabusUrl": "#syllabus",
+    "materials": [
+      {
+        "id": "mat_introduction-to-industrial-engineering_1",
+        "title": "Haftalık Ders Slaytları & Notlar (Tüm Dönem)",
+        "type": "slides",
+        "fileUrl": "/assets/docs/introduction-to-industrial-engineering-slaytlar.pdf",
+        "isLocked": true,
+        "fileSize": "14.2 MB",
+        "updatedAt": "2026-09-15"
+      },
+      {
+        "id": "mat_introduction-to-industrial-engineering_2",
+        "title": "Vaka Analizi & Uygulama Veri Setleri (.xlsx / .csv)",
+        "type": "dataset",
+        "fileUrl": "/assets/docs/introduction-to-industrial-engineering-veri-seti.zip",
+        "isLocked": true,
+        "fileSize": "3.8 MB",
+        "updatedAt": "2026-10-01"
+      }
+    ],
+    "order": 7,
+    "createdAt": "2026-09-01T08:00:00.000Z",
+    "updatedAt": "2026-10-01T10:00:00.000Z",
+    "hoursEn": "2 Hours / Week"
+  },
+  {
+    "id": "course_logistics-and-supply-chain-management",
+    "slug": "logistics-and-supply-chain-management",
+    "title": "Logistics and Supply Chain Management",
+    "titleEn": "Logistics and Supply Chain Management",
+    "level": "yuksek-lisans",
+    "language": "İngilizce",
+    "hours": "3 Saat / Hafta",
+    "department": "Yönetim Bilişim Sistemleri (YBS)",
+    "departmentEn": "Management Information Systems (MIS)",
+    "university": "ATÜ",
+    "description": "İleri tedarik zinciri stratejileri, küresel lojistik ağlarının optimizasyonu, talep tahmini, envanter yönetimi ve çok kriterli karar modelleri.",
+    "descriptionEn": "Doctoral-level advanced logistics optimization theory, stochastic supply chain modeling, game theory applications, and literature review.",
+    "syllabusUrl": "#syllabus",
+    "materials": [
+      {
+        "id": "mat_logistics-and-supply-chain-management_1",
+        "title": "Haftalık Ders Slaytları & Notlar (Tüm Dönem)",
+        "type": "slides",
+        "fileUrl": "/assets/docs/logistics-and-supply-chain-management-slaytlar.pdf",
+        "isLocked": true,
+        "fileSize": "14.2 MB",
+        "updatedAt": "2026-09-15"
+      },
+      {
+        "id": "mat_logistics-and-supply-chain-management_2",
+        "title": "Vaka Analizi & Uygulama Veri Setleri (.xlsx / .csv)",
+        "type": "dataset",
+        "fileUrl": "/assets/docs/logistics-and-supply-chain-management-veri-seti.zip",
+        "isLocked": true,
+        "fileSize": "3.8 MB",
+        "updatedAt": "2026-10-01"
+      }
+    ],
+    "order": 8,
+    "createdAt": "2026-09-01T08:00:00.000Z",
+    "updatedAt": "2026-10-01T10:00:00.000Z",
+    "hoursEn": "3 Hours / Week"
+  },
+  {
+    "id": "course_y-neylem-ara-t-rmas",
+    "slug": "y-neylem-ara-t-rmas",
+    "title": "Yöneylem Araştırması",
+    "titleEn": "Yöneylem Araştırması",
+    "level": "yuksek-lisans",
+    "language": "Türkçe",
+    "hours": "3 Saat / Hafta",
+    "department": "Yönetim Bilişim Sistemleri (YBS)",
+    "departmentEn": "Management Information Systems (MIS)",
+    "university": "ATÜ",
+    "description": "Doğrusal ve tam sayılı programlama, simpleks yöntemi, dualite teorisi, duyarlılık analizi ve endüstriyel karar problemlerinde matematiksel modelleme.",
+    "descriptionEn": "Doğrusal ve tam sayılı programlama, simpleks yöntemi, dualite teorisi, duyarlılık analizi ve endüstriyel karar problemlerinde matematiksel modelleme.",
+    "syllabusUrl": "#syllabus",
+    "materials": [
+      {
+        "id": "mat_y-neylem-ara-t-rmas_1",
+        "title": "Haftalık Ders Slaytları & Notlar (Tüm Dönem)",
+        "type": "slides",
+        "fileUrl": "/assets/docs/y-neylem-ara-t-rmas-slaytlar.pdf",
+        "isLocked": true,
+        "fileSize": "14.2 MB",
+        "updatedAt": "2026-09-15"
+      },
+      {
+        "id": "mat_y-neylem-ara-t-rmas_2",
+        "title": "Vaka Analizi & Uygulama Veri Setleri (.xlsx / .csv)",
+        "type": "dataset",
+        "fileUrl": "/assets/docs/y-neylem-ara-t-rmas-veri-seti.zip",
+        "isLocked": true,
+        "fileSize": "3.8 MB",
+        "updatedAt": "2026-10-01"
+      }
+    ],
+    "order": 9,
+    "createdAt": "2026-09-01T08:00:00.000Z",
+    "updatedAt": "2026-10-01T10:00:00.000Z",
+    "hoursEn": "3 Hours / Week"
+  },
+  {
+    "id": "course_i-leri-pazarlama-teknikleri",
+    "slug": "i-leri-pazarlama-teknikleri",
+    "title": "İleri Pazarlama Teknikleri",
+    "titleEn": "İleri Pazarlama Teknikleri",
+    "level": "yuksek-lisans",
+    "language": "Türkçe",
+    "hours": "3 Saat / Hafta",
+    "department": "Yönetim Bilişim Sistemleri (YBS)",
+    "departmentEn": "Management Information Systems (MIS)",
+    "university": "ATÜ",
+    "description": "Veri odaklı pazarlama analitiği, müşteri segmentasyonu, çok kriterli pazar analizi, ürün konumlandırma ve stratejik pazarlama yönetimi.",
+    "descriptionEn": "Veri odaklı pazarlama analitiği, müşteri segmentasyonu, çok kriterli pazar analizi, ürün konumlandırma ve stratejik pazarlama yönetimi.",
+    "syllabusUrl": "#syllabus",
+    "materials": [
+      {
+        "id": "mat_i-leri-pazarlama-teknikleri_1",
+        "title": "Haftalık Ders Slaytları & Notlar (Tüm Dönem)",
+        "type": "slides",
+        "fileUrl": "/assets/docs/i-leri-pazarlama-teknikleri-slaytlar.pdf",
+        "isLocked": true,
+        "fileSize": "14.2 MB",
+        "updatedAt": "2026-09-15"
+      },
+      {
+        "id": "mat_i-leri-pazarlama-teknikleri_2",
+        "title": "Vaka Analizi & Uygulama Veri Setleri (.xlsx / .csv)",
+        "type": "dataset",
+        "fileUrl": "/assets/docs/i-leri-pazarlama-teknikleri-veri-seti.zip",
+        "isLocked": true,
+        "fileSize": "3.8 MB",
+        "updatedAt": "2026-10-01"
+      }
+    ],
+    "order": 10,
+    "createdAt": "2026-09-01T08:00:00.000Z",
+    "updatedAt": "2026-10-01T10:00:00.000Z",
+    "hoursEn": "3 Hours / Week"
+  },
+  {
+    "id": "course_logistics-and-supply-chain-management",
+    "slug": "logistics-and-supply-chain-management",
+    "title": "Logistics and Supply Chain Management",
+    "titleEn": "Logistics and Supply Chain Management",
+    "level": "doktora",
+    "language": "İngilizce",
+    "hours": "3 Saat / Hafta",
+    "department": "Yönetim Bilişim Sistemleri (YBS)",
+    "departmentEn": "Management Information Systems (MIS)",
+    "university": "ATÜ",
+    "description": "Doktora düzeyinde ileri lojistik optimizasyon teorisi, stokastik tedarik zinciri modelleme, oyun teorisi uygulamaları ve literatür araştırması.",
+    "descriptionEn": "Doctoral-level advanced logistics optimization theory, stochastic supply chain modeling, game theory applications, and literature review.",
+    "syllabusUrl": "#syllabus",
+    "materials": [
+      {
+        "id": "mat_logistics-and-supply-chain-management_1",
+        "title": "Haftalık Ders Slaytları & Notlar (Tüm Dönem)",
+        "type": "slides",
+        "fileUrl": "/assets/docs/logistics-and-supply-chain-management-slaytlar.pdf",
+        "isLocked": true,
+        "fileSize": "14.2 MB",
+        "updatedAt": "2026-09-15"
+      },
+      {
+        "id": "mat_logistics-and-supply-chain-management_2",
+        "title": "Vaka Analizi & Uygulama Veri Setleri (.xlsx / .csv)",
+        "type": "dataset",
+        "fileUrl": "/assets/docs/logistics-and-supply-chain-management-veri-seti.zip",
+        "isLocked": true,
+        "fileSize": "3.8 MB",
+        "updatedAt": "2026-10-01"
+      }
+    ],
+    "order": 11,
+    "createdAt": "2026-09-01T08:00:00.000Z",
+    "updatedAt": "2026-10-01T10:00:00.000Z",
+    "hoursEn": "3 Hours / Week"
+  },
+  {
+    "id": "course_test_ju46",
+    "slug": "test",
+    "title": "test",
+    "titleEn": "test",
+    "level": "lisans",
+    "language": "İngilizce",
+    "hours": "3 Saat / Hafta",
+    "hoursEn": "3 Hours / Week",
+    "department": "Yönetim Bilişim Sistemleri (YBS)",
+    "departmentEn": "Management Information Systems (MIS)",
+    "university": "ATÜ",
+    "description": "",
+    "descriptionEn": "",
+    "syllabusUrl": "#syllabus",
+    "materials": [],
+    "order": 12,
+    "createdAt": "2026-11-11T07:43:08.200Z",
+    "updatedAt": "2026-11-11T07:43:08.200Z"
+  }
+]

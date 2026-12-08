@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetim Paneli | Prof. Dr. Cihan Çetinkaya</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon-box">
+          <i class="fas fa-university"></i>
+        </div>
+        <div>
+          <div class="brand-name">Prof. Dr. Cihan Çetinkaya</div>
+          <span class="brand-badge">Yönetim Paneli</span>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <div class="menu-category-title">MODÜLLER</div>
+
+        <!-- 1. ETAP: İletişim & Danışmanlık Talepleri -->
+        <li class="menu-item">
+          <a class="menu-link active" id="nav-contacts" data-target="section-contacts">
+            <div class="menu-link-inner">
+              <i class="fas fa-inbox menu-link-icon"></i>
+              <span>İletişim Talepleri</span>
+            </div>
+            <span class="nav-badge" id="unread-count-badge" style="display: none;">0</span>
+          </a>
+        </li>
+
+        <!-- 2. ETAP: Ders Materyalleri (Aktif) -->
+        <li class="menu-item">
+          <a class="menu-link" id="nav-materials" data-target="section-materials">
+            <div class="menu-link-inner">
+              <i class="fas fa-graduation-cap menu-link-icon"></i>
+              <span>Ders Materyalleri</span>
+            </div>
+            <span class="nav-badge" id="courses-count-badge" style="background-color: var(--admin-info); color: #ffffff; display: inline-block;">11</span>
+          </a>
+        </li>
+
+        <!-- 3. ETAP: Blog & Düşünce Yazıları (Aktif) -->
+        <li class="menu-item">
+          <a class="menu-link" id="nav-blog" data-target="section-blog">
+            <div class="menu-link-inner">
+              <i class="fas fa-newspaper menu-link-icon"></i>
+              <span>Blog &amp; Yazılar</span>
+            </div>
+            <span class="nav-badge" id="articles-count-badge" style="background-color: #7c3aed; color: #ffffff; display: inline-block;">4</span>
+          </a>
+        </li>
+
+        <!-- 4. ETAP: Akademik Yayınlar (Aktif) -->
+        <li class="menu-item">
+          <a class="menu-link" id="nav-publications" data-target="section-publications">
+            <div class="menu-link-inner">
+              <i class="fas fa-book menu-link-icon"></i>
+              <span>Akademik Yayınlar</span>
+            </div>
+            <span class="nav-badge" id="pubs-count-badge" style="background-color: #059669; color: #ffffff; display: inline-block;">101</span>
+          </a>
+        </li>
+
+        <div class="menu-category-title" style="margin-top: 24px;">SİSTEM &amp; ERİŞİM</div>
+
+        <li class="menu-item">
+          <a href="../index.html" target="_blank" class="menu-link">
+            <div class="menu-link-inner">
+              <i class="fas fa-external-link-alt menu-link-icon"></i>
+              <span>Web Sitesini Aç</span>
+            </div>
+          </a>
+        </li>
+
+        <li class="menu-item">
+          <a class="menu-link" id="open-settings-modal-btn">
+            <div class="menu-link-inner">
+              <i class="fas fa-key menu-link-icon"></i>
+              <span>Şifre Değiştir</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar-circle">CÇ</div>
+          <div class="user-info-text">
+            <div class="user-name-label" id="current-user-name">Prof. Dr. Cihan Çetinkaya</div>
+            <div class="user-role-label">Sistem Yöneticisi</div>
+          </div>
+        </div>
+        <button type="button" id="admin-logout-btn" class="topbar-btn" style="width: 100%; justify-content: center; background-color: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.3); color: #fca5a5;">
+          <i class="fas fa-sign-out-alt"></i> Oturumu Kapat
+        </button>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN VIEW ================= -->
+    <main class="admin-main">
+      <!-- Topbar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <h2 class="topbar-title" id="page-title">Gelen İletişim &amp; Danışmanlık Talepleri</h2>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="refresh-data-btn" class="topbar-btn" title="Verileri Yenile">
+            <i class="fas fa-sync-alt"></i> <span>Yenile</span>
+          </button>
+          <a href="../iletisim.html" target="_blank" class="topbar-btn topbar-btn-primary">
+            <i class="fas fa-paper-plane"></i> <span>İletişim Formunu Gör</span>
+          </a>
+        </div>
+      </header>
+
+      <div class="admin-content">
+
+        <!-- ================= SECTION 1: İLETİŞİM TALEPLERİ (AKTİF) ================= -->
+        <section id="section-contacts" class="admin-tab-section">
+          <!-- İstatistik Kartları -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-info-left">
+                <span class="stat-label">Toplam Talep</span>
+                <span class="stat-value" id="stat-total">0</span>
+              </div>
+              <div class="stat-icon-wrapper stat-icon-total">
+                <i class="fas fa-envelope-open-text"></i>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-info-left">
+                <span class="stat-label">Okunmamış / Yeni</span>
+                <span class="stat-value" id="stat-unread" style="color: var(--admin-gold);">0</span>
+              </div>
+              <div class="stat-icon-wrapper stat-icon-unread">
+                <i class="fas fa-bell"></i>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-info-left">
+                <span class="stat-label">Cevaplananlar</span>
+                <span class="stat-value" id="stat-replied" style="color: var(--admin-success);">0</span>
+              </div>
+              <div class="stat-icon-wrapper stat-icon-replied">
+                <i class="fas fa-check-double"></i>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-info-left">
+                <span class="stat-label">Bu Ay Gelen</span>
+                <span class="stat-value" id="stat-month" style="color: var(--admin-info);">0</span>
+              </div>
+              <div class="stat-icon-wrapper stat-icon-month">
+                <i class="fas fa-calendar-alt"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filtreleme ve Tablo Paneli -->
+          <div class="section-panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <i class="fas fa-list-ul"></i>
+                <span>Talepler Listesi</span>
+              </div>
+
+              <div class="panel-filter-bar">
+                <div class="filter-search-box">
+                  <i class="fas fa-search filter-search-icon"></i>
+                  <input type="text" id="contact-search-input" class="filter-search-input" placeholder="İsim, kurum, e-posta veya mesaj ara...">
+                </div>
+
+                <div class="filter-pills">
+                  <button type="button" class="filter-pill active" data-status="all">Tümü</button>
+                  <button type="button" class="filter-pill" data-status="unread">Okunmamış</button>
+                  <button type="button" class="filter-pill" data-status="replied">Cevaplananlar</button>
+                  <button type="button" class="filter-pill" data-status="archived">Arşiv</button>
+                </div>
+
+                <select id="contact-topic-filter" class="form-control" style="width: auto; padding: 6px 12px; font-size: 0.8rem;">
+                  <option value="all">Tüm Konular</option>
+                  <option value="danismanlik">Kurumsal Danışmanlık</option>
+                  <option value="powerbi">Power BI Eğitimi</option>
+                  <option value="tedarik">Tedarik Zinciri</option>
+                  <option value="yapayzeka">Yapay Zeka</option>
+                  <option value="ddx">TÜBİTAK DDX</option>
+                  <option value="konferans">Konferans / Seminer</option>
+                  <option value="akademik">Akademik Araştırma</option>
+                  <option value="diger">Diğer</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th style="width: 120px;">Durum</th>
+                    <th>Gönderen Bilgisi</th>
+                    <th>Kurum / Şirket</th>
+                    <th>Görüşme Konusu</th>
+                    <th>Tarih</th>
+                    <th style="width: 140px; text-align: right;">İşlem</th>
+                  </tr>
+                </thead>
+                <tbody id="contacts-table-body">
+                  <!-- JavaScript dinamik yükleyecek -->
+                </tbody>
+              </table>
+
+              <div id="table-empty-notice" class="table-empty-state" style="display: none;">
+                <div class="table-empty-icon"><i class="fas fa-inbox"></i></div>
+                <h4 style="font-size: 1.1rem; color: var(--admin-text-main); margin-bottom: 4px;">Kayıt Bulunamadı</h4>
+                <p>Seçilen kriterlere uygun herhangi bir iletişim talebi bulunmuyor.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SECTION 2: DERS VE MATERYAL YÖNETİMİ (AKTİF) ================= -->
+        <section id="section-materials" class="admin-tab-section" style="display: none;">
+          <!-- İstatistik Kartları -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-info-left">
+                <span class="stat-label">Toplam Ders</span>
+                <span class="stat-value" id="stat-course-total">0</span>
+              </div>
+              <div class="stat-icon-wrapper stat-icon-total">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-info-left">
+                <span class="stat-label">Lisans Dersleri</span>
+                <span class="stat-value" id="stat-course-lisans" style="color: var(--admin-info);">0</span>
+              </div>
+              <div class="stat-icon-wrapper stat-icon-month">
+                <i class="fas fa-book-reader"></i>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-info-left">
+                <span class="stat-label">Y. Lisans &amp; Doktora</span>
+                <span class="stat-value" id="stat-course-grad" style="color: #7c3aed;">0</span>
+              </div>
+              <div class="stat-icon-wrapper stat-icon-unread" style="background-color: #f5f3ff; color: #7c3aed;">
+                <i class="fas fa-user-graduate"></i>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-info-left">
+                <span class="stat-label">Toplam Ders Materyali</span>
+                <span class="stat-value" id="stat-course-materials" style="color: var(--admin-gold);">0</span>
+              </div>
+              <div class="stat-icon-wrapper stat-icon-replied" style="background-color: #fef3c7; color: #d97706;">
+                <i class="fas fa-folder-open"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dersler Paneli -->
+          <div class="section-panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Verilen Dersler ve Eğitim Kaynakları</span>
+              </div>
+
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <button type="button" class="topbar-btn topbar-btn-primary" id="btn-open-add-course">
+                  <i class="fas fa-plus"></i> <span>Yeni Ders Ekle</span>
+                </button>
+                <a href="../ders-materyalleri.html" target="_blank" class="topbar-btn" title="Kullanıcı Görünümünü Aç">
+                  <i class="fas fa-external-link-alt"></i> <span>Önizle</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Filtreleme ve Arama Çubuğu -->
+            <div style="padding: 14px 20px; border-bottom: 1px solid var(--admin-border); background-color: #fafbfc; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+              <div class="filter-search-box" style="flex: 1; max-width: 400px;">
+                <i class="fas fa-search filter-search-icon"></i>
+                <input type="text" id="course-search-input" class="filter-search-input" placeholder="Ders adı, kodu veya materyal ara...">
+              </div>
+
+              <div class="filter-pills" id="course-level-pills">
+                <button type="button" class="filter-pill active" data-level="all">Tümü</button>
+                <button type="button" class="filter-pill" data-level="lisans">Lisans</button>
+                <button type="button" class="filter-pill" data-level="yuksek-lisans">Yüksek Lisans</button>
+                <button type="button" class="filter-pill" data-level="doktora">Doktora</button>
+              </div>
+
+              <div style="display: flex; gap: 6px;">
+                <button type="button" class="filter-pill" id="btn-toggle-all-materials" title="Tüm materyal listelerini göster/gizle">
+                  <i class="fas fa-expand-alt"></i> <span>Tümünü Göster</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Dersler Kart & Materyal Listesi -->
+            <div id="courses-admin-list" class="courses-admin-list">
+              <!-- JavaScript dinamik dolduracak -->
+            </div>
+
+            <div id="courses-empty-notice" class="table-empty-state" style="display: none; padding: 50px 20px;">
+              <div class="table-empty-icon"><i class="fas fa-graduation-cap"></i></div>
+              <h4 style="font-size: 1.1rem; color: var(--admin-text-main); margin-bottom: 4px;">Ders Bulunamadı</h4>
+              <p>Arama veya filtre kriterlerinize uyan herhangi bir ders kaydı bulunmuyor.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SECTION 3: BLOG VE DÜŞÜNCE YAZILARI YÖNETİMİ (AKTİF) ================= -->
+        <section id="section-blog" class="admin-tab-section" style="display: none;">
+          <!-- İstatistik Kartları -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-info-left">
+                <span class="stat-label">Toplam Yazı</span>
+                <span class="stat-value" id="stat-art-total">0</span>
+              </div>
+              <div class="stat-icon-wrapper stat-icon-total">
+                <i class="fas fa-newspaper"></i>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-info-left">
+                <span class="stat-label">Yayında Olanlar</span>
+                <span class="stat-value" id="stat-art-published" style="color: var(--admin-success);">0</span>
+              </div>
+              <div class="stat-icon-wrapper stat-icon-replied">
+                <i class="fas fa-check-circle"></i>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-info-left">
+                <span class="stat-label">Taslaklar</span>
+                <span class="stat-value" id="stat-art-draft" style="color: var(--admin-gold);">0</span>
+              </div>
+              <div class="stat-icon-wrapper stat-icon-unread">
+                <i class="fas fa-edit"></i>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-info-left">
+                <span class="stat-label">Toplam Okunma</span>
+                <span class="stat-value" id="stat-art-views" style="color: #7c3aed;">0</span>
+              </div>
+              <div class="stat-icon-wrapper stat-icon-month" style="background-color: #f5f3ff; color: #7c3aed;">
+                <i class="fas fa-eye"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Yazılar Paneli -->
+          <div class="section-panel">
+            <div class="panel-header">
+              <div class="panel-header-title">
+                <i class="fas fa-feather-alt"></i>
+                <span>Yayınlanmış ve Taslak Düşünce Yazıları</span>
+              </div>
+
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <button type="button" class="topbar-btn topbar-btn-primary" id="btn-open-add-article">
+                  <i class="fas fa-plus"></i> <span>Yeni Yazı Ekle</span>
+                </button>
+                <a href="../yazilar.html" target="_blank" class="topbar-btn" title="Kullanıcı Görünümünü Aç">
+                  <i class="fas fa-external-link-alt"></i> <span>Blogu Gör</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Filtreleme ve Arama Çubuğu -->
+            <div style="padding: 14px 20px; border-bottom: 1px solid var(--admin-border); background-color: #fafbfc; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+              <div class="filter-search-box" style="flex: 1; max-width: 380px;">
+                <i class="fas fa-search filter-search-icon"></i>
+                <input type="text" id="article-search-input" class="filter-search-input" placeholder="Yazı başlığı, etiket veya özet ara...">
+              </div>
+
+              <div class="filter-pills" id="article-status-pills">
+                <button type="button" class="filter-pill active" data-status="all">Tümü</button>
+                <button type="button" class="filter-pill" data-status="published">Yayında</button>
+                <button type="button" class="filter-pill" data-status="draft">Taslaklar</button>
+              </div>
+
+              <select id="article-category-filter" class="form-control" style="width: auto; padding: 6px 12px; font-size: 0.82rem;">
+                <option value="all">Tüm Kategoriler</option>
+                <option value="dijital-egitim">Dijital Eğitim</option>
+                <option value="ogrenme-analitigi">Öğrenme Analitiği</option>
+                <option value="akademik-iletisim">Akademik İletişim</option>
+                <option value="endustri-inovasyon">Endüstri &amp; İnovasyon</option>
+              </select>
+            </div>
+
+            <!-- Yazılar Listesi / Tablosu -->
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th style="width: 80px;">Görsel</th>
+                    <th>Yazı Başlığı &amp; Kategori</th>
+                    <th style="width: 140px;">Yayın Tarihi</th>
+                    <th style="width: 100px;">Okunma</th>
+                    <th style="width: 110px;">Durum</th>
+                    <th style="width: 170px; text-align: right;">İşlemler</th>
+                  </tr>
+                </thead>
+                <tbody id="articles-table-body">
+                  <!-- JS dinamik dolduracak -->
+                </tbody>
+              </table>
+
+              <div id="articles-empty-notice" class="table-empty-state" style="display: none; padding: 50px 20px;">
+                <div class="table-empty-icon"><i class="fas fa-newspaper"></i></div>
+                <h4 style="font-size: 1.1rem; color: var(--admin-text-main); margin-bottom: 4px;">Yazı Bulunamadı</h4>
+                <p>Seçilen kriterlere uygun herhangi bir blog yazısı bulunmuyor.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= BÖLÜM 4: AKADEMİK YAYINLAR YÖNETİMİ ================= -->
+        <section id="section-publications" class="admin-tab-section" style="display: none;">
+          <!-- 4 İstatistik Kartı -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-card-header">
+                <span class="stat-card-title">TOPLAM YAYIN</span>
+                <div class="stat-card-icon" style="background-color: #ecfdf5; color: #059669;">
+                  <i class="fas fa-book"></i>
+                </div>
+              </div>
+              <div class="stat-card-value" id="stat-pub-total">101</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-card-header">
+                <span class="stat-card-title">HAKEMLİ MAKALE</span>
+                <div class="stat-card-icon" style="background-color: #eff6ff; color: #2563eb;">
+                  <i class="fas fa-file-alt"></i>
+                </div>
+              </div>
+              <div class="stat-card-value" id="stat-pub-articles" style="color: #2563eb;">49</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-card-header">
+                <span class="stat-card-title">BİLDİRİ &amp; TEBLİĞ</span>
+                <div class="stat-card-icon" style="background-color: #fffbeb; color: #d97706;">
+                  <i class="fas fa-microphone-alt"></i>
+                </div>
+              </div>
+              <div class="stat-card-value" id="stat-pub-proceedings" style="color: #d97706;">52</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-card-header">
+                <span class="stat-card-title">SCI / SSCI / TR DİZİN</span>
+                <div class="stat-card-icon" style="background-color: #f5f3ff; color: #7c3aed;">
+                  <i class="fas fa-award"></i>
+                </div>
+              </div>
+              <div class="stat-card-value" id="stat-pub-indexed" style="color: #7c3aed;">-</div>
+            </div>
+          </div>
+
+          <!-- Yayınlar Ana Kartı -->
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div class="admin-card-title">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Akademik Yayın Arşivi</span>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <a href="../yayinlar.html" target="_blank" class="topbar-btn" style="text-decoration: none;">
+                  <i class="fas fa-external-link-alt"></i> <span>Yayınları Gör</span>
+                </a>
+                <button type="button" class="topbar-btn topbar-btn-primary" id="btn-new-publication">
+                  <i class="fas fa-plus"></i> <span>Yeni Yayın Ekle</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Filtre ve Arama Çubuğu -->
+            <div class="table-toolbar" style="flex-wrap: wrap; gap: 12px;">
+              <div class="search-input-wrap" style="flex: 1; min-width: 260px;">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="pub-admin-search-input" class="form-control search-input" placeholder="Yayın başlığı, dergi, yazar veya yıl ara...">
+              </div>
+
+              <!-- Kategori Filtresi (Pills) -->
+              <div class="filter-pills" id="pub-admin-category-pills">
+                <button type="button" class="filter-pill active" data-category="all">Tümü (<span id="pill-count-all">101</span>)</button>
+                <button type="button" class="filter-pill" data-category="makale">Makaleler (<span id="pill-count-makale">49</span>)</button>
+                <button type="button" class="filter-pill" data-category="bildiri">Bildiriler (<span id="pill-count-bildiri">52</span>)</button>
+              </div>
+
+              <!-- Yıl Filtresi -->
+              <select id="pub-admin-year-filter" class="form-control" style="width: auto; padding: 6px 12px; font-size: 0.82rem;">
+                <option value="all">Tüm Yıllar</option>
+              </select>
+
+              <!-- Kapsam Filtresi -->
+              <select id="pub-admin-scope-filter" class="form-control" style="width: auto; padding: 6px 12px; font-size: 0.82rem;">
+                <option value="all">Tüm Kapsamlar</option>
+                <option value="Uluslararası">Uluslararası</option>
+                <option value="Ulusal">Ulusal</option>
+              </select>
+            </div>
+
+            <!-- Yayınlar Listesi Tablosu -->
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th style="width: 130px;">Yıl &amp; Kategori</th>
+                    <th>Yayın Başlığı, Dergi &amp; Yazarlar</th>
+                    <th style="width: 170px;">İndeks &amp; Kapsam</th>
+                    <th style="width: 120px; text-align: right;">İşlemler</th>
+                  </tr>
+                </thead>
+                <tbody id="publications-table-body">
+                  <!-- JS dinamik dolduracak -->
+                </tbody>
+              </table>
+
+              <div id="pubs-empty-notice" class="table-empty-state" style="display: none; padding: 50px 20px;">
+                <div class="table-empty-icon"><i class="fas fa-book-open"></i></div>
+                <h4 style="font-size: 1.1rem; color: var(--admin-text-main); margin-bottom: 4px;">Yayın Bulunamadı</h4>
+                <p>Seçilen arama veya filtre kriterlerine uygun akademik yayın bulunamadı.</p>
+              </div>
+            </div>
+
+            <!-- Sayfalama (Pagination) Kontrolleri -->
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-top: 1px solid var(--admin-border); background-color: #fafbfc; flex-wrap: wrap; gap: 10px;">
+              <div style="font-size: 0.84rem; color: var(--admin-text-muted);" id="pub-admin-page-info">
+                Toplam <strong>101</strong> yayından 1 - 15 arası gösteriliyor
+              </div>
+              <div style="display: flex; gap: 6px;" id="pub-admin-pagination">
+                <!-- Sayfa butonları JS tarafından basılacak -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= DETAY & CEVAPLAMA MODALI ================= -->
+  <div id="contact-detail-modal" class="admin-modal-overlay" role="dialog" aria-hidden="true">
+    <div class="admin-modal-card">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <i class="fas fa-envelope-open"></i>
+          <span>İletişim Talebi İnceleme &amp; Yanıtlama</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-detail">&times;</button>
+      </div>
+
+      <div class="modal-body" id="modal-detail-body">
+        <!-- Bilgi Grid'i -->
+        <div class="detail-meta-grid">
+          <div class="meta-field">
+            <span class="meta-field-label">Gönderen Adı Soyadı</span>
+            <span class="meta-field-value" id="detail-name">-</span>
+          </div>
+
+          <div class="meta-field">
+            <span class="meta-field-label">E-Posta Adresi</span>
+            <span class="meta-field-value">
+              <a href="#" id="detail-email-link">-</a>
+            </span>
+          </div>
+
+          <div class="meta-field">
+            <span class="meta-field-label">Telefon Numarası</span>
+            <span class="meta-field-value" id="detail-phone">-</span>
+          </div>
+
+          <div class="meta-field">
+            <span class="meta-field-label">Kurum / Firma</span>
+            <span class="meta-field-value" id="detail-org">-</span>
+          </div>
+
+          <div class="meta-field">
+            <span class="meta-field-label">Görüşme Konusu</span>
+            <span class="meta-field-value" id="detail-topic">-</span>
+          </div>
+
+          <div class="meta-field">
+            <span class="meta-field-label">Gönderim Tarihi</span>
+            <span class="meta-field-value" id="detail-date">-</span>
+          </div>
+        </div>
+
+        <!-- Gelen Mesaj -->
+        <div class="message-box-card">
+          <div class="message-box-label">
+            <i class="fas fa-comment-dots"></i> Ziyaretçinin Mesajı
+          </div>
+          <div class="message-box-text" id="detail-message">-</div>
+        </div>
+
+        <!-- Önceki Cevap Varsa Göster -->
+        <div id="detail-replied-history" class="replied-history-box" style="display: none;">
+          <div class="replied-history-header">
+            <span class="replied-history-title">
+              <i class="fas fa-check-circle"></i> Bu Talebe Verilen Cevap
+            </span>
+            <span class="replied-history-date" id="replied-history-date">-</span>
+          </div>
+          <div class="replied-history-text" id="replied-history-text">-</div>
+        </div>
+
+        <!-- Admin Notları -->
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label for="detail-admin-notes" class="form-label">
+            <i class="fas fa-sticky-note" style="color: var(--admin-gold); margin-right: 4px;"></i> Özel Yönetici Notları (Sadece siz görürsünüz)
+          </label>
+          <input type="text" id="detail-admin-notes" class="form-control" placeholder="Örn: Telefonla görüşüldü, haftaya Salı için teklif hazırlandı...">
+        </div>
+
+        <!-- ================= CEVAPLAMA FORMU ================= -->
+        <div class="reply-composer-area">
+          <div class="reply-composer-title">
+            <i class="fas fa-reply"></i>
+            <span>Talebe Yanıt Hazırla &amp; Gönder</span>
+          </div>
+
+          <div class="quick-templates-bar">
+            <span style="font-size: 0.74rem; font-weight: 700; color: var(--admin-text-muted); align-self: center;">Hızlı Şablonlar:</span>
+            <button type="button" class="quick-template-btn" data-template="randevu">Ön Görüşme Randevusu</button>
+            <button type="button" class="quick-template-btn" data-template="teklif">Danışmanlık Bilgilendirmesi</button>
+            <button type="button" class="quick-template-btn" data-template="ogrenci">Öğrenci Görüşme Saati</button>
+            <button type="button" class="quick-template-btn" data-template="tesekkur">Genel Teşekkür &amp; İnceleme</button>
+          </div>
+
+          <div class="form-group">
+            <label for="reply-subject" class="form-label">E-Posta Konu Başlığı</label>
+            <input type="text" id="reply-subject" class="form-control" placeholder="Re: Konu">
+          </div>
+
+          <div class="form-group">
+            <label for="reply-text" class="form-label">Cevap Metniniz</label>
+            <textarea id="reply-text" class="form-control" rows="5" placeholder="Sayın ... , iletiniz için teşekkür ederiz..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div style="display: flex; gap: 8px;">
+          <button type="button" id="btn-toggle-status" class="topbar-btn" title="Durumu Değiştir">
+            <i class="fas fa-toggle-on"></i> <span id="btn-toggle-status-text">Okundu İşaretle</span>
+          </button>
+          <button type="button" id="btn-delete-contact" class="topbar-btn btn-table-delete" title="Talebi Sil">
+            <i class="fas fa-trash-alt"></i> <span>Sil</span>
+          </button>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+          <button type="button" id="btn-reply-mailto" class="topbar-btn" title="Varsayılan E-Posta İstemcinizle Aç (Outlook/Gmail)">
+            <i class="fas fa-external-link-alt"></i> <span>E-Posta İstemcisiyle Yanıtla</span>
+          </button>
+          <button type="button" id="btn-save-reply" class="topbar-btn topbar-btn-primary">
+            <i class="fas fa-check"></i> <span>Cevapla &amp; Kaydet</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ŞİFRE DEĞİŞTİRME MODALI ================= -->
+  <div id="settings-modal" class="admin-modal-overlay" role="dialog" aria-hidden="true">
+    <div class="admin-modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <i class="fas fa-key"></i>
+          <span>Güvenlik &amp; Şifre Değiştir</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-settings">&times;</button>
+      </div>
+
+      <form id="change-password-form">
+        <div class="modal-body">
+          <div id="change-pwd-alert" class="login-alert" style="display: none;"></div>
+
+          <div class="form-group">
+            <label for="current-password" class="form-label">Mevcut Şifreniz *</label>
+            <input type="password" id="current-password" class="form-control" required placeholder="Mevcut şifreniz">
+          </div>
+
+          <div class="form-group">
+            <label for="new-password" class="form-label">Yeni Güvenlik Şifresi *</label>
+            <input type="password" id="new-password" class="form-control" required minlength="6" placeholder="En az 6 karakter">
+          </div>
+
+          <div class="form-group">
+            <label for="new-password-confirm" class="form-label">Yeni Şifre (Tekrar) *</label>
+            <input type="password" id="new-password-confirm" class="form-control" required minlength="6" placeholder="Yeni şifrenizi tekrar girin">
+          </div>
+        </div>
+
+        <div class="modal-footer" style="justify-content: flex-end;">
+          <button type="button" class="topbar-btn" id="btn-cancel-settings">Vazgeç</button>
+          <button type="submit" class="topbar-btn topbar-btn-primary" id="btn-submit-pwd">
+            <i class="fas fa-save"></i> <span>Şifreyi Güncelle</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= DERS EKLE / DÜZENLE MODALI ================= -->
+  <div id="course-modal" class="admin-modal-overlay" role="dialog" aria-hidden="true">
+    <div class="admin-modal-card" style="max-width: 680px;">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <i class="fas fa-graduation-cap"></i>
+          <span id="course-modal-title">Yeni Ders Ekle</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-course">&times;</button>
+      </div>
+
+      <form id="course-form">
+        <input type="hidden" id="course-form-id">
+        <div class="modal-body">
+          <div id="course-form-alert" class="login-alert" style="display: none;"></div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group">
+              <label for="cf-title" class="form-label">Ders Adı (Türkçe) *</label>
+              <input type="text" id="cf-title" class="form-control" required placeholder="örn: Yönetim Bilişim Sistemleri">
+            </div>
+
+            <div class="form-group">
+              <label for="cf-title-en" class="form-label">Course Title (English) *</label>
+              <input type="text" id="cf-title-en" class="form-control" required placeholder="e.g. Management Information Systems">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;">
+            <div class="form-group">
+              <label for="cf-level" class="form-label">Öğrenim Düzeyi *</label>
+              <select id="cf-level" class="form-control" required>
+                <option value="lisans">Lisans</option>
+                <option value="yuksek-lisans">Yüksek Lisans</option>
+                <option value="doktora">Doktora</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cf-language" class="form-label">Eğitim Dili *</label>
+              <select id="cf-language" class="form-control" required>
+                <option value="İngilizce">İngilizce</option>
+                <option value="Türkçe">Türkçe</option>
+                <option value="%30 İngilizce">%30 İngilizce</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cf-hours" class="form-label">Haftalık Saat</label>
+              <input type="text" id="cf-hours" class="form-control" placeholder="örn: 3 Saat / Hafta" value="3 Saat / Hafta">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group">
+              <label for="cf-department" class="form-label">Bölüm / Program (TR)</label>
+              <input type="text" id="cf-department" class="form-control" placeholder="Yönetim Bilişim Sistemleri (YBS)" value="Yönetim Bilişim Sistemleri (YBS)">
+            </div>
+
+            <div class="form-group">
+              <label for="cf-department-en" class="form-label">Department (EN)</label>
+              <input type="text" id="cf-department-en" class="form-control" placeholder="Management Information Systems (MIS)" value="Management Information Systems (MIS)">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cf-syllabus" class="form-label">İzlence Linki (PDF veya Web Adresi)</label>
+            <input type="text" id="cf-syllabus" class="form-control" placeholder="#syllabus veya https://..." value="#syllabus">
+          </div>
+
+          <div class="form-group">
+            <label for="cf-desc" class="form-label">Ders İçeriği &amp; Açıklaması (Türkçe)</label>
+            <textarea id="cf-desc" class="form-control" rows="3" placeholder="Dersin kapsamı, hedefleri ve haftalık ana temaları..."></textarea>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="cf-desc-en" class="form-label">Course Description (English)</label>
+            <textarea id="cf-desc-en" class="form-control" rows="3" placeholder="Course scope, objectives, and weekly main themes..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="topbar-btn" id="btn-cancel-course">Vazgeç</button>
+          <button type="submit" class="topbar-btn topbar-btn-primary" id="btn-save-course">
+            <i class="fas fa-save"></i> <span>Dersi Kaydet</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MATERYAL EKLE / DÜZENLE MODALI ================= -->
+  <div id="material-modal" class="admin-modal-overlay" role="dialog" aria-hidden="true">
+    <div class="admin-modal-card" style="max-width: 600px;">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <i class="fas fa-file-upload"></i>
+          <span id="material-modal-title">Yeni Ders Materyali Ekle</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-material">&times;</button>
+      </div>
+
+      <form id="material-form">
+        <input type="hidden" id="mf-course-id">
+        <input type="hidden" id="mf-material-id">
+
+        <div class="modal-body">
+          <div id="material-form-alert" class="login-alert" style="display: none;"></div>
+
+          <div class="form-group">
+            <label for="mf-select-course" class="form-label">İlgili Ders *</label>
+            <select id="mf-select-course" class="form-control" required>
+              <!-- JS ile doldurulacak -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mf-title" class="form-label">Materyal Başlığı &amp; Açıklaması *</label>
+            <input type="text" id="mf-title" class="form-control" required placeholder="örn: Hafta 1-4: Karar Ağaçları & Python Slaytları">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group">
+              <label for="mf-type" class="form-label">Materyal Türü *</label>
+              <select id="mf-type" class="form-control" required>
+                <option value="slides">Ders Slaytları &amp; Sunum (PDF/PPTX)</option>
+                <option value="dataset">Vaka &amp; Uygulama Veri Seti (XLSX/CSV)</option>
+                <option value="notes">Ders Notları &amp; Makale</option>
+                <option value="syllabus">Ders İzlencesi (Syllabus)</option>
+                <option value="exam">Sınav Hazırlık &amp; Çalışma Soruları</option>
+                <option value="other">Diğer Eğitim Kaynağı</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="mf-locked" class="form-label">Erişim Yetkisi *</label>
+              <select id="mf-locked" class="form-control" required>
+                <option value="true">Korumalı (Öğrenci Girişi Gerekli)</option>
+                <option value="false">Herkese Açık (Serbest Erişim)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dosya Yükleme / Bağlantı Seçimi -->
+          <div class="form-group">
+            <label class="form-label">Dosya Kaynağı</label>
+            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+              <button type="button" class="filter-pill active" id="tab-source-upload" style="flex: 1; text-align: center;">
+                <i class="fas fa-cloud-upload-alt"></i> Bilgisayardan Yükle
+              </button>
+              <button type="button" class="filter-pill" id="tab-source-url" style="flex: 1; text-align: center;">
+                <i class="fas fa-link"></i> Doğrudan URL / Link Gir
+              </button>
+            </div>
+
+            <!-- 1. Yükleme Alanı -->
+            <div id="source-upload-box" style="border: 2px dashed #cbd5e1; border-radius: 8px; padding: 22px 16px; text-align: center; background-color: #f8fafc; cursor: pointer; transition: all 0.2s ease;">
+              <i class="fas fa-cloud-upload-alt" style="font-size: 2.2rem; color: var(--admin-navy); margin-bottom: 8px;"></i>
+              <div style="font-weight: 600; font-size: 0.92rem; color: var(--admin-text-main); margin-bottom: 4px;">Dosya Seçmek İçin Tıklayın</div>
+              <div style="font-size: 0.78rem; color: var(--admin-text-muted);">PDF, PPTX, XLSX, ZIP, DOCX (Maksimum 25 MB)</div>
+              <input type="file" id="mf-file-input" style="display: none;" accept=".pdf,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.doc,.docx,.csv,.txt">
+              <div id="mf-upload-progress" style="display: none; margin-top: 10px; font-size: 0.82rem; font-weight: 600; color: var(--admin-navy);">
+                <i class="fas fa-spinner fa-spin"></i> Dosya sunucuya aktarılıyor...
+              </div>
+              <div id="mf-uploaded-status" style="display: none; margin-top: 10px; font-size: 0.85rem; font-weight: 600; color: var(--admin-success);">
+                <i class="fas fa-check-circle"></i> <span id="mf-uploaded-filename">Dosya yüklendi</span>
+              </div>
+            </div>
+
+            <!-- 2. URL Giriş Alanı -->
+            <div id="source-url-box" style="display: none;">
+              <input type="text" id="mf-file-url" class="form-control" placeholder="https://... veya /assets/docs/ornek.pdf">
+              <div style="font-size: 0.75rem; color: var(--admin-text-muted); margin-top: 4px;">
+                Google Drive, Dropbox, ALMS veya doğrudan dosya linki yapıştırabilirsiniz.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="mf-size" class="form-label">Dosya Boyutu</label>
+            <input type="text" id="mf-size" class="form-control" placeholder="örn: 4.5 MB" value="Belirtilmedi">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="topbar-btn" id="btn-cancel-material">Vazgeç</button>
+          <button type="submit" class="topbar-btn topbar-btn-primary" id="btn-save-material">
+            <i class="fas fa-save"></i> <span>Materyali Kaydet</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= YAZI EKLE / DÜZENLE MODALI (STAGE 3) ================= -->
+  <div id="article-modal" class="admin-modal-overlay" role="dialog" aria-hidden="true">
+    <div class="admin-modal-card" style="max-width: 880px;">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <i class="fas fa-feather-alt"></i>
+          <span id="article-modal-title">Yeni Düşünce Yazısı Ekle</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-article">&times;</button>
+      </div>
+
+      <form id="article-form">
+        <input type="hidden" id="af-article-id">
+
+        <!-- Modal İçi Sekmeler -->
+        <div style="background-color: #f1f5f9; padding: 10px 24px; border-bottom: 1px solid var(--admin-border); display: flex; gap: 8px;">
+          <button type="button" class="filter-pill active" id="modal-tab-art-tr">
+            <i class="fas fa-language"></i> Türkçe İçerik
+          </button>
+          <button type="button" class="filter-pill" id="modal-tab-art-en">
+            <i class="fas fa-globe"></i> English Content
+          </button>
+          <button type="button" class="filter-pill" id="modal-tab-art-settings">
+            <i class="fas fa-cog"></i> Kapak &amp; Yayın Ayarları
+          </button>
+        </div>
+
+        <div class="modal-body" style="max-height: calc(90vh - 190px); overflow-y: auto;">
+          <div id="article-form-alert" class="login-alert" style="display: none;"></div>
+
+          <!-- 1. TÜRKÇE PANEL -->
+          <div id="art-panel-tr">
+            <div class="form-group">
+              <label for="af-title" class="form-label">Yazı Başlığı (Türkçe) *</label>
+              <input type="text" id="af-title" class="form-control" required placeholder="örn: Endüstri 4.0 ve Dijital Dönüşümde Karar Destek Sistemleri">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+              <div class="form-group">
+                <label for="af-category" class="form-label">Kategori *</label>
+                <select id="af-category" class="form-control" required>
+                  <option value="Dijital Eğitim">Dijital Eğitim</option>
+                  <option value="Öğrenme Analitiği">Öğrenme Analitiği</option>
+                  <option value="Akademik İletişim">Akademik İletişim</option>
+                  <option value="Endüstri & İnovasyon">Endüstri &amp; İnovasyon</option>
+                  <option value="Yapay Zeka & Karar Destek">Yapay Zeka &amp; Karar Destek</option>
+                  <option value="Tedarik Zinciri & Lojistik">Tedarik Zinciri &amp; Lojistik</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="af-readtime" class="form-label">Okuma Süresi</label>
+                <input type="text" id="af-readtime" class="form-control" placeholder="örn: 4 dk okuma" value="4 dk okuma">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="af-excerpt" class="form-label">Kısa Özet / Giriş Vurgusu (TR) *</label>
+              <textarea id="af-excerpt" class="form-control" rows="2" required placeholder="Yazının ana fikrini belirten 1-2 cümlelik vurucu özet..."></textarea>
+            </div>
+
+            <!-- Editör Araç Çubuğu -->
+            <div class="form-group">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <label for="af-content" class="form-label" style="margin-bottom: 0;">Yazı Gövdesi (Zengin HTML İçerik) *</label>
+                <div class="quick-templates-bar" style="margin-bottom: 0;">
+                  <button type="button" class="quick-template-btn btn-fmt" data-tag="b" data-target="af-content" title="Kalın"><strong>B</strong></button>
+                  <button type="button" class="quick-template-btn btn-fmt" data-tag="i" data-target="af-content" title="İtalik"><em>I</em></button>
+                  <button type="button" class="quick-template-btn btn-fmt" data-tag="h2" data-target="af-content">H2</button>
+                  <button type="button" class="quick-template-btn btn-fmt" data-tag="h3" data-target="af-content">H3</button>
+                  <button type="button" class="quick-template-btn btn-fmt" data-tag="quote" data-target="af-content" title="Alıntı Kutusu"><i class="fas fa-quote-left"></i> Alıntı</button>
+                  <button type="button" class="quick-template-btn btn-fmt" data-tag="list" data-target="af-content" title="Madde İmleri"><i class="fas fa-list-ul"></i> Liste</button>
+                  <button type="button" class="quick-template-btn btn-fmt" data-tag="highlight" data-target="af-content" title="Vurgu Kutusu"><i class="fas fa-lightbulb"></i> Vurgu</button>
+                </div>
+              </div>
+              <textarea id="af-content" class="form-control" rows="12" required style="font-family: monospace; font-size: 0.88rem; line-height: 1.5;" placeholder="<p class='article-lead'>Giriş paragrafı...</p>&#10;&#10;<h2>Ara Başlık</h2>&#10;<p>Metin paragrafları...</p>"></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="af-tags" class="form-label">Konu Etiketleri (Virgülle ayırın)</label>
+              <input type="text" id="af-tags" class="form-control" placeholder="örn: Endüstri 4.0, Karar Destek, Yapay Zeka">
+            </div>
+          </div>
+
+          <!-- 2. İNGİLİZCE PANEL -->
+          <div id="art-panel-en" style="display: none;">
+            <div class="form-group">
+              <label for="af-title-en" class="form-label">Article Title (English)</label>
+              <input type="text" id="af-title-en" class="form-control" placeholder="e.g. Industry 4.0 and Decision Support Systems in Digital Transformation">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+              <div class="form-group">
+                <label for="af-category-en" class="form-label">Category (EN)</label>
+                <input type="text" id="af-category-en" class="form-control" placeholder="Digital Education, Learning Analytics, etc.">
+              </div>
+
+              <div class="form-group">
+                <label for="af-readtime-en" class="form-label">Reading Time (EN)</label>
+                <input type="text" id="af-readtime-en" class="form-control" placeholder="e.g. 4 min read" value="4 min read">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="af-excerpt-en" class="form-label">Short Excerpt (English)</label>
+              <textarea id="af-excerpt-en" class="form-control" rows="2" placeholder="1-2 sentences summarizing the article's core thesis..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <label for="af-content-en" class="form-label" style="margin-bottom: 0;">Article Content (HTML - English)</label>
+                <div class="quick-templates-bar" style="margin-bottom: 0;">
+                  <button type="button" class="quick-template-btn btn-fmt" data-tag="b" data-target="af-content-en" title="Bold"><strong>B</strong></button>
+                  <button type="button" class="quick-template-btn btn-fmt" data-tag="i" data-target="af-content-en" title="Italic"><em>I</em></button>
+                  <button type="button" class="quick-template-btn btn-fmt" data-tag="h2" data-target="af-content-en">H2</button>
+                  <button type="button" class="quick-template-btn btn-fmt" data-tag="h3" data-target="af-content-en">H3</button>
+                  <button type="button" class="quick-template-btn btn-fmt" data-tag="quote" data-target="af-content-en"><i class="fas fa-quote-left"></i> Quote</button>
+                  <button type="button" class="quick-template-btn btn-fmt" data-tag="list" data-target="af-content-en"><i class="fas fa-list-ul"></i> List</button>
+                  <button type="button" class="quick-template-btn btn-fmt" data-tag="highlight" data-target="af-content-en"><i class="fas fa-lightbulb"></i> Highlight</button>
+                </div>
+              </div>
+              <textarea id="af-content-en" class="form-control" rows="12" style="font-family: monospace; font-size: 0.88rem; line-height: 1.5;" placeholder="<p class='article-lead'>Lead paragraph in English...</p>"></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="af-tags-en" class="form-label">Tags (English, comma separated)</label>
+              <input type="text" id="af-tags-en" class="form-control" placeholder="e.g. Industry 4.0, Decision Support, Optimization">
+            </div>
+          </div>
+
+          <!-- 3. AYARLAR & KAPAK GÖRSELİ PANELİ -->
+          <div id="art-panel-settings" style="display: none;">
+            <div class="form-group">
+              <label class="form-label">Kapak Görseli</label>
+
+              <!-- Görsel Önizleme ve Seçim Kutusu -->
+              <div style="display: flex; gap: 16px; align-items: flex-start; margin-bottom: 14px;">
+                <div style="width: 160px; height: 100px; border-radius: 8px; border: 1px solid var(--admin-border); overflow: hidden; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <img id="af-img-preview" src="/assets/img/blog.webp" alt="Önizleme" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="flex: 1;">
+                  <div style="font-size: 0.82rem; font-weight: 600; color: var(--admin-text-main); margin-bottom: 6px;">Hazır Şablon Görsellerinden Seçin:</div>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;">
+                    <button type="button" class="quick-template-btn btn-preset-img" data-img="/assets/img/note-taking-reading.webp">Dijital Eğitim</button>
+                    <button type="button" class="quick-template-btn btn-preset-img" data-img="/assets/img/e-learning.webp">Öğrenme Analitiği</button>
+                    <button type="button" class="quick-template-btn btn-preset-img" data-img="/assets/img/blog.webp">Akademik İletişim</button>
+                    <button type="button" class="quick-template-btn btn-preset-img" data-img="/assets/img/endustri-4.0-sanayi-devrimi_1.webp">Endüstri 4.0</button>
+                    <button type="button" class="quick-template-btn btn-preset-img" data-img="/assets/img/blog-education.jpg">Eğitim &amp; Teknoloji</button>
+                  </div>
+                  <div style="display: flex; gap: 8px;">
+                    <button type="button" class="topbar-btn" id="btn-upload-art-img" style="font-size: 0.8rem; padding: 5px 10px;">
+                      <i class="fas fa-upload"></i> <span>Bilgisayardan Yeni Görsel Yükle</span>
+                    </button>
+                    <input type="file" id="af-img-file-input" style="display: none;" accept="image/*">
+                  </div>
+                </div>
+              </div>
+
+              <label for="af-image" class="form-label" style="font-size: 0.76rem;">Görsel Dosya Yolu / URL</label>
+              <input type="text" id="af-image" class="form-control" value="/assets/img/blog.webp">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+              <div class="form-group">
+                <label for="af-publish-date" class="form-label">Yayın Tarihi</label>
+                <input type="date" id="af-publish-date" class="form-control">
+              </div>
+
+              <div class="form-group">
+                <label for="af-status" class="form-label">Yayın Durumu *</label>
+                <select id="af-status" class="form-control" required>
+                  <option value="published">Yayında (Sitede Herkese Açık)</option>
+                  <option value="draft">Taslak (Yalnızca Admin Panelinde)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--admin-text-main);">
+                <input type="checkbox" id="af-featured" value="1">
+                <span>Bu yazıyı ana sayfada veya blog başında öne çıkar (Featured)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="topbar-btn" id="btn-cancel-article">Vazgeç</button>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="topbar-btn" id="btn-save-as-draft">
+              <i class="fas fa-edit"></i> <span>Taslak Olarak Kaydet</span>
+            </button>
+            <button type="submit" class="topbar-btn topbar-btn-primary" id="btn-save-article">
+              <i class="fas fa-save"></i> <span>Yayına Al &amp; Kaydet</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ================= YAYIN EKLE / DÜZENLE MODALI ================= -->
+  <div id="publication-modal" class="admin-modal-overlay" role="dialog" aria-hidden="true">
+    <div class="admin-modal-card" style="max-width: 760px;">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <i class="fas fa-book"></i>
+          <span id="publication-modal-title">Yeni Akademik Yayın Ekle</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-publication">&times;</button>
+      </div>
+
+      <form id="publication-form">
+        <input type="hidden" id="pf-pub-id">
+
+        <div class="modal-body" style="max-height: calc(90vh - 180px); overflow-y: auto;">
+          <div id="pub-form-alert" class="login-alert" style="display: none;"></div>
+
+          <div class="form-group">
+            <label for="pf-title" class="form-label">Yayın Başlığı (Türkçe / Orijinal) *</label>
+            <input type="text" id="pf-title" class="form-control" required placeholder="Örn: A study to measure the economic effects of COVID-19 on the textile industry...">
+          </div>
+
+          <div class="form-group">
+            <label for="pf-title-en" class="form-label">Yayın Başlığı (İngilizce Çeviri - Varsa)</label>
+            <input type="text" id="pf-title-en" class="form-control" placeholder="İngilizce başlık (Opsiyonel)">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;">
+            <div class="form-group">
+              <label for="pf-category" class="form-label">Yayın Türü / Kategori *</label>
+              <select id="pf-category" class="form-control" required>
+                <option value="makale">Hakemli Makale</option>
+                <option value="bildiri">Bildiri / Konferans</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="pf-year" class="form-label">Yayın Yılı *</label>
+              <input type="number" id="pf-year" class="form-control" required min="1990" max="2035" placeholder="Örn: 2026">
+            </div>
+
+            <div class="form-group">
+              <label for="pf-scope" class="form-label">Kapsam *</label>
+              <select id="pf-scope" class="form-control" required>
+                <option value="Uluslararası">Uluslararası</option>
+                <option value="Ulusal">Ulusal</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group">
+              <label for="pf-type-tag" class="form-label">Tür Açıklaması</label>
+              <input type="text" id="pf-type-tag" class="form-control" placeholder="Örn: Özgün Makale, Tam metin bildiri, Özet bildiri">
+            </div>
+
+            <div class="form-group">
+              <label for="pf-index-pill" class="form-label">İndeks Bilgisi</label>
+              <input type="text" id="pf-index-pill" class="form-control" placeholder="Örn: SCI-Expanded, TR DİZİN, Scopus, SSCI, ESCI">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pf-journal" class="form-label">Dergi / Konferans / Sempozyum Adı *</label>
+            <input type="text" id="pf-journal" class="form-control" required placeholder="Örn: Journal of Turkish Operations Management, IEEE TEMSCON, vb.">
+          </div>
+
+          <div class="form-group">
+            <label for="pf-authors" class="form-label">Yazarlar *</label>
+            <input type="text" id="pf-authors" class="form-control" required placeholder="Örn: Bulur, M., Özceylan, E., Çetinkaya, C.">
+            <small style="color: var(--admin-text-muted); font-size: 0.74rem;">Yazar isimlerini virgülle ayırarak giriniz.</small>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="pf-doi" class="form-label">DOI Numarası / Linki</label>
+              <input type="text" id="pf-doi" class="form-control" placeholder="Örn: 10.1016/j.eswa... veya https://doi.org/...">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="pf-url" class="form-label">Yayın / Tam Metin Web Adresi (URL)</label>
+              <input type="url" id="pf-url" class="form-control" placeholder="https://...">
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="topbar-btn" id="btn-cancel-publication">Vazgeç</button>
+          <button type="submit" class="topbar-btn topbar-btn-primary" id="btn-save-publication">
+            <i class="fas fa-save"></i> <span>Yayını Kaydet</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+    <!-- Toast Bildirimleri -->
+  <div id="admin-toast-container" class="admin-toast-container"></div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "username": "admin",
+  "fullName": "Prof. Dr. Cihan Çetinkaya",
+  "email": "ccetinkaya@atu.edu.tr",
+  "salt": "c70f0ce8312e40f91138f61d18904bed",
+  "passwordHash": "2d5d72453415b96cfae9c10ee9d10a544dccec25d2a79aaaf240977a606feb2381c4fa1f769ac30a70b9e93a27624f4ef5cf20adf0e4b5497a6f5dccfed1060c",
+  "updatedAt": "2026-11-11T06:43:39.778Z"
+}

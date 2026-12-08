@@ -1,0 +1,72 @@
+[
+  {
+    "id": "cnt_1794379834444_42vuqu",
+    "name": "Root Test",
+    "email": "root@test.com",
+    "phone": "",
+    "organization": "",
+    "topic": "diger",
+    "topicLabel": "Diğer",
+    "message": "Hello from root",
+    "lang": "tr",
+    "createdAt": "2026-11-11T06:50:34.444Z",
+    "status": "read",
+    "notes": "",
+    "updatedAt": "2026-11-11T07:40:51.070Z"
+  },
+  {
+    "id": "cnt_1794379815326_mpssl1",
+    "name": "Test Danışmanlık Adayı",
+    "email": "test@sirket.com",
+    "phone": "0555 987 65 43",
+    "organization": "Test Lojistik Sanayi",
+    "topic": "danismanlik",
+    "topicLabel": "Kurumsal Danışmanlık Projesi",
+    "message": "Otomasyon testi: Kurumsal süreç analizi ve optimizasyon projesi talebi.",
+    "lang": "tr",
+    "createdAt": "2026-11-11T06:50:15.326Z",
+    "status": "replied",
+    "notes": "Test notu eklendi",
+    "reply": {
+      "repliedAt": "2026-11-11T06:50:15.431Z",
+      "subject": "Re: Danışmanlık Projesi Talebi",
+      "message": "Sayın Yetkili, talebiniz alınmıştır. Önümüzdeki hafta Salı günü saat 14:00 için ön görüşme planlayabiliriz.",
+      "sentBy": "admin"
+    },
+    "updatedAt": "2026-11-11T06:50:15.431Z"
+  },
+  {
+    "id": "cnt_1794379419790_1",
+    "name": "Murat Demir",
+    "email": "murat.demir@temsa.com",
+    "phone": "0532 450 12 34",
+    "organization": "TEMSA Global A.Ş.",
+    "topic": "danismanlik",
+    "topicLabel": "Kurumsal Danışmanlık Projesi",
+    "message": "Sayın Hocam merhaba, Adana tesislerimizde üretim hat dengeleme ve akıllı lojistik karar destek sistemleri için danışmanlık projesi başlatmak istiyoruz. Ön görüşme için uygun bir randevu rica ederiz.",
+    "lang": "tr",
+    "createdAt": "2026-11-11T01:43:39.790Z",
+    "status": "unread",
+    "notes": ""
+  },
+  {
+    "id": "cnt_1794379419790_2",
+    "name": "Dr. Sarah Jenkins",
+    "email": "s.jenkins@leicester.ac.uk",
+    "phone": "+44 116 252 2522",
+    "organization": "University of Leicester",
+    "topic": "akademik",
+    "topicLabel": "Akademik Araştırma & Ortak Yayın",
+    "message": "Dear Prof. Çetinkaya, we would like to invite you as a keynote guest speaker for our upcoming International Supply Chain Optimization Workshop in spring. Looking forward to hearing from you.",
+    "lang": "en",
+    "createdAt": "2026-11-09T06:43:39.790Z",
+    "status": "replied",
+    "reply": {
+      "repliedAt": "2026-11-10T06:43:39.790Z",
+      "subject": "Re: Academic Research & Joint Workshop Invitation",
+      "message": "Dear Dr. Jenkins, thank you very much for your kind invitation. I would be delighted to deliver the keynote speech. Let us coordinate the exact schedule.",
+      "sentBy": "admin"
+    },
+    "notes": "Davet kabul edildi, sunum taslağı iletilecek."
+  }
+]

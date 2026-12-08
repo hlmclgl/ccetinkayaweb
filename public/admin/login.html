@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetim Paneli Girişi | Prof. Dr. Cihan Çetinkaya</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="login-body">
+
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-avatar" aria-hidden="true">
+        <i class="fas fa-shield-alt"></i>
+      </div>
+      <h1 class="login-title">Prof. Dr. Cihan Çetinkaya</h1>
+      <div class="login-subtitle">Web Portalı &bull; Yönetim Merkezi</div>
+    </div>
+
+    <div class="login-form-wrapper">
+      <div id="login-alert" class="login-alert alert-error"></div>
+
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label for="username" class="form-label">
+            <i class="fas fa-user" style="margin-right: 4px; color: var(--admin-text-muted);"></i> Kullanıcı Adı
+          </label>
+          <input type="text" id="username" class="form-control" required autofocus placeholder="Kullanıcı adınız" autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">
+            <i class="fas fa-lock" style="margin-right: 4px; color: var(--admin-text-muted);"></i> Güvenlik Şifresi
+          </label>
+          <div style="position: relative;">
+            <input type="password" id="password" class="form-control" required placeholder="••••••••" autocomplete="current-password" style="padding-right: 40px;">
+            <button type="button" id="toggle-password-btn" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--admin-text-muted); cursor: pointer;" aria-label="Şifreyi Göster">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="login-btn" class="login-btn">
+          <i class="fas fa-sign-in-alt"></i> Panele Giriş Yap
+        </button>
+      </form>
+
+      <div class="login-hint-box">
+        <i class="fas fa-info-circle" style="color: var(--admin-gold); margin-right: 4px;"></i>
+        İlk giriş için varsayılan: <strong>admin</strong> / <strong>admin2026</strong>
+      </div>
+
+      <div class="login-footer-links">
+        <a href="../index.html"><i class="fas fa-arrow-left"></i> Ana Web Sitesine Dön</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Zaten oturum varsa dashboard'a yönlendir
+    async function checkExistingAuth() {
+      const token = localStorage.getItem('cc_admin_token');
+      try {
+        const res = await fetch('/api/admin/check-auth', {
+          headers: token ? { 'Authorization': 'Bearer ' + token } : {}
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.authenticated) {
+            window.location.href = 'index.html';
+          }
+        }
+      } catch (e) {}
+    }
+    checkExistingAuth();
+
+    // Şifre Göster / Gizle
+    const toggleBtn = document.getElementById('toggle-password-btn');
+    const pwdInput = document.getElementById('password');
+    toggleBtn.addEventListener('click', () => {
+      const isPwd = pwdInput.type === 'password';
+      pwdInput.type = isPwd ? 'text' : 'password';
+      toggleBtn.innerHTML = isPwd ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+    });
+
+    // Form Gönderimi
+    const loginForm = document.getElementById('admin-login-form');
+    const loginAlert = document.getElementById('login-alert');
+    const loginBtn = document.getElementById('login-btn');
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginAlert.style.display = 'none';
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      loginBtn.disabled = true;
+      loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Doğrulanıyor...';
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          localStorage.setItem('cc_admin_token', data.token);
+          localStorage.setItem('cc_admin_user', JSON.stringify(data.user));
+          window.location.href = 'index.html';
+        } else {
+          loginAlert.style.display = 'block';
+          loginAlert.textContent = data.error || 'Giriş başarısız. Lütfen bilgilerinizi kontrol ediniz.';
+        }
+      } catch (err) {
+        loginAlert.style.display = 'block';
+        loginAlert.textContent = 'Sunucuya bağlanırken bir sorun oluştu.';
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Panele Giriş Yap';
+      }
+    });
+  </script>
+</body>
+</html>
