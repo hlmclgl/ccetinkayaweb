@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -10,12 +10,29 @@ interface SiteFooterProps {
 
 export default function SiteFooter({ lang = 'tr' }: SiteFooterProps) {
   const pathname = usePathname();
-  if (pathname?.startsWith('/admin')) return null;
-
+  const isAdmin = pathname?.startsWith('/admin');
   const isEn = lang === 'en' || pathname?.startsWith('/en');
   const [activeModal, setActiveModal] = useState<string | null>(null);
 
   const closeModal = () => setActiveModal(null);
+
+  useEffect(() => {
+    const handleOpenModal = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      if (detail) setActiveModal(detail);
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveModal(null);
+    };
+    window.addEventListener('cc-open-legal-modal', handleOpenModal);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('cc-open-legal-modal', handleOpenModal);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  if (isAdmin) return null;
 
   return (
     <footer className="site-footer">
@@ -494,7 +511,12 @@ export default function SiteFooter({ lang = 'tr' }: SiteFooterProps) {
                 type="button"
                 className="btn btn-secondary"
                 onClick={() => {
-                  localStorage.setItem('cc_cookie_consent', 'custom');
+                  try {
+                    localStorage.setItem('cc_cookie_consent', 'custom');
+                  } catch {
+                    // ignore
+                  }
+                  window.dispatchEvent(new Event('cc-cookie-consent-saved'));
                   closeModal();
                 }}
               >
@@ -504,7 +526,12 @@ export default function SiteFooter({ lang = 'tr' }: SiteFooterProps) {
                 type="button"
                 className="btn btn-primary"
                 onClick={() => {
-                  localStorage.setItem('cc_cookie_consent', 'all');
+                  try {
+                    localStorage.setItem('cc_cookie_consent', 'all');
+                  } catch {
+                    // ignore
+                  }
+                  window.dispatchEvent(new Event('cc-cookie-consent-saved'));
                   closeModal();
                 }}
               >
